@@ -1,0 +1,68 @@
+JHOTPOT LIVE — ADMIN + SHARED DATABASE SETUP (বাংলা)
+=====================================================
+
+এই প্যাকেজে কী আছে
+- index.html: সবার জন্য পাবলিক স্পোর্টস ওয়েবসাইট
+- admin.html: আপনার ব্যক্তিগত Admin Login ও Match Manager
+- config.js: Supabase URL এবং anon/public key বসানোর জায়গা
+- supabase-schema.sql: Database table ও নিরাপত্তার RLS policy
+- style.css: দুই পেজের ডিজাইন
+
+গুরুত্বপূর্ণ
+GitHub Pages শুধু ওয়েবসাইটের ফাইল চালায়। Admin login ও shared match data-এর জন্য Supabase project লাগবে।
+Supabase-এর free plan-এর সীমা/নিষ্ক্রিয়তার নিয়ম থাকতে পারে। Live score API এই প্যাকেজে এখনো যুক্ত নয়; Admin Panel থেকে score হাতে আপডেট করতে পারবেন।
+কোনো paid/unauthorized broadcast link ব্যবহার করবেন না।
+কখনো Supabase service_role key GitHub-এ দেবেন না। শুধু anon/public key ব্যবহার করবেন।
+
+ধাপ ১ — Supabase project
+1. https://supabase.com এ গিয়ে account খুলুন।
+2. New project তৈরি করুন। Project name: jhotpot-live
+3. Database password নিরাপদে নিজের কাছে রাখুন।
+4. Project তৈরি হলে Project Settings → API (বা API Keys) খুলুন।
+5. Project URL এবং anon/public key কপি করুন।
+
+ধাপ ২ — Database তৈরি
+1. Supabase-এর SQL Editor → New query খুলুন।
+2. এই ZIP-এর supabase-schema.sql ফাইলের সব SQL কপি করে পেস্ট করুন।
+3. Run চাপুন। কোনো error হলে error-এর screenshot পাঠাবেন।
+
+ধাপ ৩ — আপনার Admin account তৈরি
+1. Supabase → Authentication → Users খুলুন।
+2. Add user / Create new user দিয়ে আপনার নিজের email ও শক্তিশালী password তৈরি করুন।
+3. তৈরি হওয়া user-এর UUID/ID কপি করুন।
+4. SQL Editor-এ নিচের statement চালান (UUID নিজেরটি বসাবেন):
+
+update public.site_config
+set admin_user_id = 'এখানে-আপনার-UUID'
+where id = 1;
+
+এটি না করলে কেউই Admin হিসেবে অনুমোদিত হবে না। অন্য কাউকে user হিসেবে তৈরি করবেন না।
+
+ধাপ ৪ — config.js সেটআপ
+config.js ফাইল খুলে:
+SUPABASE_URL-এ আপনার Project URL বসান।
+SUPABASE_ANON_KEY-এ আপনার anon/public key বসান।
+service_role key এখানে দেবেন না।
+
+ধাপ ৫ — GitHub-এ একসঙ্গে আপলোড
+1. GitHub repository abdussamadhk/jhotpot-live খুলুন।
+2. Add file → Upload files।
+3. এই ZIP extract করে ভেতরের jhotpot-live ফোল্ডারের সব ফাইল (index.html, admin.html, config.js, style.css, supabase-schema.sql, SETUP-BN.txt) আপলোড করুন।
+4. Commit changes to main.
+5. Pages deploy হওয়ার পর পাবলিক সাইট খুলুন:
+   https://abdussamadhk.github.io/jhotpot-live/
+6. Admin:
+   https://abdussamadhk.github.io/jhotpot-live/admin.html
+
+ধাপ ৬ — Admin ব্যবহার
+Admin URL-এ আপনার Supabase-এ তৈরি করা email/password দিয়ে sign in করুন।
+ম্যাচ যোগ/পরিবর্তন/মুছুন। পাবলিক ওয়েবসাইটে ম্যাচের তথ্য realtime refresh হবে।
+
+নিরাপত্তা ও সীমাবদ্ধতা
+- Database Row Level Security (RLS) নিশ্চিত করে শুধু site_config-এ নির্ধারিত UUID-ই insert/update/delete করতে পারে।
+- অন্য visitor শুধু match list দেখতে পারে।
+- Public stream URL match record-এ রাখলে তা visitors-এর কাছে দৃশ্যমান; private subscription URL ব্যবহার করবেন না।
+- Admin-created score হলো manual score; স্বয়ংক্রিয় live score-এর জন্য আলাদা licensed sports data API ও backend integration দরকার।
+- Admin-এ public broadcast stream URL দিলে সেটি public। গোপন credentials বা token-যুক্ত URL এখানে রাখবেন না।
+- Supabase project URL ও anon/public key frontend-এ থাকা স্বাভাবিক; database-এর RLS policy-ই আসল access control।
+- নিজের account-এ শক্তিশালী, unique password ও email security ব্যবহার করুন।
