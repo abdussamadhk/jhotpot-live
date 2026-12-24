@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090d18">
+<title>Jhotpot Live — Sports Streaming</title>
+<meta name="description" content="Jhotpot Live sports hub for cricket, football and live sports schedules.">
+<style>
+:root{--bg:#090d18;--panel:#111827;--panel2:#172033;--line:#263249;--muted:#9aa8bd;--white:#f4f7fb;--green:#35d07f;--red:#ff5364}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px/1.5 Arial,Helvetica,sans-serif}
+header{height:70px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(5%,calc((100% - 1180px)/2));background:#0b1120;position:sticky;top:0;z-index:5}
+.logo{font-size:24px;font-weight:900;letter-spacing:-1px}.logo span{color:var(--green)}nav{display:flex;gap:22px}nav a{color:#c7d2e3;text-decoration:none;font-weight:600}nav a:hover{color:var(--green)}
+.wrap{max-width:1180px;margin:auto;padding:26px 20px}.hero{background:linear-gradient(115deg,#142b35,#17223d 60%,#20203b);border:1px solid #2a4050;border-radius:20px;padding:32px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.eyebrow{color:var(--green);font-weight:800;text-transform:uppercase;letter-spacing:2px;font-size:12px}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:10px 0}.hero p{color:#c1ccda;max-width:590px}.hero-badge{background:#0b1726;border:1px solid #345065;padding:14px 18px;border-radius:14px;white-space:nowrap;font-weight:800}
+.pills{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}.pill{border:1px solid var(--line);background:var(--panel);color:#dce5f2;padding:9px 16px;border-radius:999px;cursor:pointer}.pill.active,.pill:hover{background:#173b31;border-color:#287e5c;color:#a8ffd0}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:24px 0 14px}.section-head h2{font-size:21px;margin:0}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}.thumb{height:125px;background:radial-gradient(circle at 75% 20%,#285b52,#18243a 48%,#111827);display:flex;align-items:center;justify-content:center;font-size:42px;position:relative}.tag{position:absolute;left:12px;top:12px;background:#27364d;color:#dce8f6;padding:4px 9px;border-radius:6px;font-size:11px;font-weight:800}.cardbody{padding:15px}.cardbody h3{margin:0 0 4px;font-size:17px}.meta{color:var(--muted);font-size:13px}.actions{display:flex;gap:8px;margin-top:14px}.btn{border:0;border-radius:9px;padding:9px 13px;font-weight:800;cursor:pointer}.primary{background:var(--green);color:#062315}.secondary{background:#26344a;color:#e7edf7}
+.playerbox{background:#05080f;border:1px solid var(--line);border-radius:16px;overflow:hidden}.screen{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:#aebbd0;background:radial-gradient(circle,#172337,#05080f 70%)}video{width:100%;max-height:600px;background:#000;display:none}.player-controls{padding:14px;display:flex;gap:10px;flex-wrap:wrap}.player-controls input{flex:1;min-width:220px;background:#0b1220;border:1px solid var(--line);border-radius:8px;color:white;padding:11px}
+.note{border:1px solid #66552a;background:#282313;color:#f2dca1;border-radius:12px;padding:13px 15px;margin-top:16px;font-size:13px}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:25px 20px;text-align:center;color:var(--muted)}
+dialog{background:#111827;color:white;border:1px solid var(--line);border-radius:15px;max-width:480px;width:calc(100% - 30px)}dialog::backdrop{background:#000b}dialog input,dialog select{width:100%;padding:11px;margin:6px 0 12px;background:#0b1220;border:1px solid var(--line);border-radius:8px;color:white}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}nav{gap:12px}nav a:nth-child(3){display:none}.hero{padding:24px}.hero-badge{display:none}}
+@media(max-width:540px){header{padding:0 16px}.logo{font-size:21px}nav{font-size:13px;gap:10px}.wrap{padding:18px 14px}.grid{grid-template-columns:1fr}.thumb{height:110px}.hero{padding:22px}}
+</style>
+</head>
+<body>
+<header><div class="logo">Jhotpot<span>Live</span></div><nav><a href="#home">Home</a><a href="#sports">Sports</a><a href="#player">Player</a></nav></header>
+<main class="wrap" id="home">
+<section class="hero"><div><div class="eyebrow">Your sports hub</div><h1>Feel every<br>moment live.</h1><p>Cricket, football and more — find live event information and play streams you are authorized to use.</p></div><div class="hero-badge">● SPORTS CENTRAL</div></section>
+<div class="pills" id="filters"><button class="pill active" data-filter="All">All Sports</button><button class="pill" data-filter="Cricket">🏏 Cricket</button><button class="pill" data-filter="Football">⚽ Football</button><button class="pill" data-filter="Other">🏆 Other</button></div>
+<section id="sports"><div class="section-head"><h2>Sports & Events</h2><span class="muted" id="count">3 events</span></div><div class="grid" id="cards"></div></section>
+<section id="player" style="margin-top:34px"><div class="section-head"><h2>Live Player</h2><span class="muted">HLS / M3U8</span></div>
+<div class="playerbox"><div class="screen" id="placeholder"><div><div style="font-size:34px">▶</div><strong>Choose an event or enter an authorized stream URL</strong><div class="muted" style="margin-top:6px;font-size:13px">No broadcast stream is included with this starter website.</div></div></div><video id="video" controls playsinline></video><div class="player-controls"><input id="streamUrl" type="url" placeholder="Paste an authorized .m3u8 URL"><button class="btn primary" id="playBtn">Play Stream</button><button class="btn secondary" id="stopBtn">Stop</button></div></div>
+<div class="note">Use only streams you own or are licensed to embed/rebroadcast. A public website or app link is not automatically permission to reuse its video stream. Some providers require signed URLs, tokens or DRM and will not work in a generic player.</div>
+</section>
+<section style="margin-top:30px"><div class="section-head"><h2>Manage event cards</h2><button class="btn secondary" id="addBtn">＋ Add event</button></div><p class="muted" style="font-size:13px">Demo management is stored only in this browser. It does not publish changes for other visitors. For a shared admin panel, connect a backend later.</p></section>
+</main>
+<footer>© <span id="year"></span> Jhotpot Live · Sports information and authorized streams</footer>
+<dialog id="addDialog"><form method="dialog" id="eventForm"><h2>Add an event</h2><label>Event name<input id="eventName" required placeholder="e.g. Local Cricket Final"></label><label>Sport<select id="eventSport"><option>Cricket</option><option>Football</option><option>Other</option></select></label><label>Status<input id="eventStatus" placeholder="e.g. Live now / Upcoming"></label><div class="actions"><button class="btn primary" value="save">Save</button><button class="btn secondary" value="cancel">Cancel</button></div></form></dialog>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+<script>
+const defaults=[
+ {name:"Cricket Live",sport:"Cricket",status:"Add an authorized stream",emoji:"🏏"},
+ {name:"Football Live",sport:"Football",status:"Add an authorized stream",emoji:"⚽"},
+ {name:"Sports Highlights",sport:"Other",status:"Coming soon",emoji:"🏆"}
+];
+let events=JSON.parse(localStorage.getItem("jhotpotEvents")||"null")||defaults;
+let filter="All",hls=null;
+const cards=document.getElementById("cards"),count=document.getElementById("count");
+function render(){const shown=events.filter(e=>filter==="All"||e.sport===filter);count.textContent=shown.length+" events";cards.innerHTML=shown.map((e,i)=>`<article class="card"><div class="thumb"><span class="tag">${escapeHtml(e.status||"Sports")}</span>${e.emoji||"🏆"}</div><div class="cardbody"><h3>${escapeHtml(e.name)}</h3><div class="meta">${escapeHtml(e.sport)}</div><div class="actions"><button class="btn primary" onclick="document.getElementById('player').scrollIntoView({behavior:'smooth'})">Open Player</button></div></div></article>`).join("")||'<p class="muted">No events in this category yet.</p>'}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.getElementById("filters").addEventListener("click",e=>{if(!e.target.dataset.filter)return;filter=e.target.dataset.filter;document.querySelectorAll(".pill").forEach(b=>b.classList.toggle("active",b===e.target));render()});
+document.getElementById("addBtn").onclick=()=>document.getElementById("addDialog").showModal();
+document.getElementById("eventForm").addEventListener("submit",e=>{if(e.submitter.value!=="save")return;e.preventDefault();events.push({name:document.getElementById("eventName").value,sport:document.getElementById("eventSport").value,status:document.getElementById("eventStatus").value||"Upcoming",emoji:document.getElementById("eventSport").value==="Cricket"?"🏏":document.getElementById("eventSport").value==="Football"?"⚽":"🏆"});localStorage.setItem("jhotpotEvents",JSON.stringify(events));e.target.reset();document.getElementById("addDialog").close();render()});
+const video=document.getElementById("video"),placeholder=document.getElementById("placeholder");
+document.getElementById("playBtn").onclick=()=>{const url=document.getElementById("streamUrl").value.trim();if(!url){alert("Please enter an authorized HLS stream URL.");return}if(!/^https:\/\//i.test(url)){alert("Use a secure HTTPS stream URL.");return}if(hls){hls.destroy();hls=null}placeholder.style.display="none";video.style.display="block";if(video.canPlayType("application/vnd.apple.mpegurl")){video.src=url;video.play().catch(()=>{})}else if(window.Hls&&Hls.isSupported()){hls=new Hls();hls.loadSource(url);hls.attachMedia(video);hls.on(Hls.Events.MANIFEST_PARSED,()=>video.play().catch(()=>{}));hls.on(Hls.Events.ERROR,(_,data)=>{if(data.fatal)alert("Stream could not play. It may require authorization, a token, CORS support or DRM.");})}else{alert("This browser does not support HLS playback.")}};
+document.getElementById("stopBtn").onclick=()=>{if(hls){hls.destroy();hls=null}video.pause();video.removeAttribute("src");video.load();video.style.display="none";placeholder.style.display="flex"};
+document.getElementById("year").textContent=new Date().getFullYear();render();
+</script>
+</body></html>
