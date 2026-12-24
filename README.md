@@ -1,30 +1,19 @@
 # Jhotpot Live
 
-A responsive static sports website starter for GitHub Pages.
+Responsive sports match centre with Supabase private admin, public match listings, authorized HLS playback, and an optional automatic Sportmonks football score feed.
 
 ## Included
-- Dark responsive sports homepage
-- Cricket / Football / Other filters
-- Event cards
-- HLS.js player for an HTTPS HLS stream that you are authorized to use
-- Demo event-card editor stored locally in the current browser
+- Public match centre with Cricket / Football / Other filters and search
+- Private admin authenticated through Supabase Auth and protected by Row Level Security
+- Manual match creation, editing, deletion, status and score updates
+- Optional automatic football live scores and today/tomorrow fixtures via a Supabase Edge Function
+- Provider token and Supabase service-role key remain server-side
+- HLS player for authorized HTTPS streams
 
-## Important limitations
-- No live sports channels or match streams are bundled.
-- The event editor uses browser localStorage; it is not a shared admin panel.
-- GitHub Pages hosts static files only. It does not run Python/FastAPI.
-- Stream playback depends on provider permissions, CORS, tokens, DRM, browser support and network quality.
+## Important data coverage
+The Sportmonks free football plan is limited to selected competitions (currently two fixed leagues plus two rotating top leagues) and 180 requests/hour. It is not a full worldwide free feed. Cricket data is a separate paid product; no free forever cricket plan is advertised. Confirm plan coverage and rights before relying on any provider.
 
-## Preview locally
-Open `index.html` in a modern browser. For best HLS testing, use a local static server or GitHub Pages and an authorized HTTPS HLS test stream.
+## Deploy
+See `SETUP-BN.txt` for the one-time deployment checklist. The existing Supabase project needs `upgrade-live-data.sql`, the Edge Function in `supabase/functions/sports-data`, and the `SPORTMONKS_API_TOKEN` server secret.
 
-## Publish with GitHub Pages
-1. Create a public GitHub repository named `jhotpot-live`.
-2. Upload `index.html` to the repository root.
-3. Open Settings -> Pages.
-4. Under Build and deployment, choose Deploy from a branch.
-5. Select `main` and `/ (root)`, then Save.
-6. GitHub will show the published URL.
-
-## Connect your domain later
-In Settings -> Pages, enter your domain after configuring the DNS records required by GitHub Pages. Follow the exact DNS instructions shown by GitHub for your domain. Do not change DNS until you are ready.
+Never put a provider token or Supabase service-role key in `config.js` or GitHub. Only the Supabase project URL and publishable key belong in the browser config.

@@ -1,0 +1,19 @@
+JHOTPOT LIVE — MERGED PACKAGE
+
+এই ZIP-এ মূল ওয়েবসাইটের সঙ্গে Live TV / Sports Channels পেজ যুক্ত করা হয়েছে।
+
+GitHub Pages-এ আপলোড:
+1. ZIP Extract করুন।
+2. Extract করা jhotpot-live ফোল্ডারের ভেতরের সব ফাইল GitHub repository-র root-এ আপলোড করুন (index.html, admin.html, live.html, config.js ইত্যাদি একই root-এ থাকবে)।
+3. আগের ফাইলগুলোর জায়গায় নতুন ফাইলগুলো Replace করুন এবং Commit changes দিন।
+4. সাইট: https://abdussamadhk.github.io/jhotpot-live/
+5. Live TV: https://abdussamadhk.github.io/jhotpot-live/live.html
+
+গুরুত্বপূর্ণ:
+- Live TV পেজ Supabase config.js থেকে একই public URL ও publishable/anon key ব্যবহার করে; live ম্যাচের তালিকার জন্য আলাদা করে key বসাতে হবে না।
+- config.js-এ কেবল public publishable/anon key থাকবে। Supabase service_role/secret key কখনো ওয়েবসাইটে দেবেন না।
+- স্বয়ংক্রিয় ফুটবল স্কোরের জন্য Supabase Edge Function secret SPORTMONKS_API_TOKEN আলাদাভাবে সেট করতে হবে; এটি ফ্রি/স্বয়ংক্রিয়ভাবে সক্রিয় হয় না।
+- Supabase schema এবং upgrade-live-data.sql আগে চালানো না থাকলে SETUP-BN.txt অনুসরণ করুন।
+- Live TV তালিকার কিছু পাবলিক চ্যানেল/প্লেলিস্ট অঞ্চল, নেটওয়ার্ক, CORS বা সম্প্রচার অনুমতির কারণে নাও চলতে পারে। সব ম্যাচ বা চ্যানেল চলার নিশ্চয়তা নেই।
+- শুধু আপনার দেখার অধিকার আছে এমন অফিসিয়াল/অনুমোদিত স্ট্রিম ব্যবহার করুন।
+- অ্যাডমিন অ্যাক্সেস Supabase Auth ও site_config.admin_user_id দিয়ে নিয়ন্ত্রিত; SETUP-BN.txt-এর ধাপ অনুসরণ করুন।

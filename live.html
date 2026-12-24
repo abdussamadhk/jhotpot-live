@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07111f"><title>Jhotpot Live • Sports</title>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.18/dist/hls.min.js"></script>
+<script src="./config.js"></script>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#07111f;color:#eef5ff;font:15px system-ui,Arial,sans-serif}.wrap{max-width:1100px;margin:auto;padding:18px}.top,.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.top{justify-content:space-between}.row{margin:12px 0}.brand{font-size:23px;font-weight:800}.muted{color:#9aabc0;font-size:13px}a{color:#7cc8ff}
+button,select,input{font:inherit;background:#142338;color:#fff;border:1px solid #31445e;border-radius:10px;padding:11px 13px}button{cursor:pointer}button.active{background:#087b65;border-color:#13a98b}:focus-visible{outline:2px solid #7cc8ff}input{flex:1;min-width:180px}
+video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:14px 14px 0 0}#status{padding:10px 12px;background:#101e30;border-radius:0 0 14px 14px}
+#channels{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin:12px 0}.channel{text-align:left;overflow-wrap:anywhere}[hidden]{display:none!important}
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}.card{background:#122238;border:1px solid #273b55;border-radius:12px;padding:13px;text-decoration:none;line-height:1.6}
+.tabs{position:sticky;top:0;background:#07111f;padding:8px 0;z-index:2}.tabs button{flex:1}
+</style></head><body><main class="wrap">
+<header class="top"><div><div class="brand">🏏⚽ Jhotpot Live</div><div class="muted">স্পোর্টস চ্যানেল</div></div><a href="./index.html">মূল ওয়েবসাইট</a></header>
+<nav class="row tabs"><button class="active" data-tab="matches">📅 ম্যাচ</button><button data-tab="tv">📺 টিভি</button><button data-tab="links">🔗 লিংক</button></nav>
+<div id="tab-matches">
+<h2>বিগ ব্যাশ: এখন কী চলছে</h2>
+<div class="muted" id="bblnote" role="status"></div><div class="links" id="bbl"></div>
+<h2>ফুটবল ও ক্রিকেট সূচি</h2>
+<div class="muted" id="apinote" role="status">সূচি আনা হচ্ছে…</div><div class="links" id="apilist"></div>
+<p class="muted">তথ্য: <a href="https://www.thesportsdb.com/" target="_blank" rel="noopener">TheSportsDB</a> (ফ্রি সংস্করণ, সব ম্যাচ থাকে না)</p>
+<h2>🔴 এখন লাইভ</h2>
+<div class="muted" id="livenote" role="status">দেখা হচ্ছে…</div><div class="links" id="live"></div>
+</div>
+<div id="tab-tv" hidden>
+<video id="video" controls playsinline></video><div id="status" role="status">একটি চ্যানেল বেছে নিন।</div>
+<div class="row"><button id="prev">আগের চ্যানেল</button><button id="next">পরের চ্যানেল</button><button id="retry">আবার চেষ্টা</button><button id="star">★ পছন্দে রাখুন</button></div>
+<div class="row"><button class="active" data-filter="all">সব</button><button data-filter="cricket">🏏 ক্রিকেট</button><button data-filter="football">⚽ ফুটবল</button><button data-filter="fav">★ পছন্দ</button></div>
+<div class="row"><select id="source"><option value="mine">আমার চ্যানেল</option><option value="iptv" selected>IPTV-org Sports</option></select><select id="country" aria-label="দেশ"><option value="">সব দেশ</option></select><input id="search" placeholder="চ্যানেলের নাম খুঁজুন…"></div>
+<div class="row"><input id="custom" type="url" placeholder="অনুমোদিত .m3u বা .m3u8 লিংক (https)"><button id="open">খুলুন</button></div>
+<label><input type="checkbox" id="auto" style="min-width:0"> না চললে পরের চ্যানেলে যাও</label>
+<div class="muted" id="count"></div><section id="channels"></section><button id="more" hidden>আরও দেখুন</button>
+</div>
+<div id="tab-links" hidden>
+<h2>লিগ অনুযায়ী দেখুন</h2>
+<div class="links">
+<div class="card"><b>আইপিএল (IPL)</b><br><span class="muted">ভারত: <a href="https://www.jiohotstar.com/" target="_blank" rel="noopener">JioHotstar</a><br>পাকিস্তান: <a href="https://www.tapmad.com/" target="_blank" rel="noopener">Tapmad</a><br>বাংলাদেশ: মৌসুমের আগে জেনে নিন</span></div>
+<div class="card"><b>পিএসএল (PSL)</b><br><span class="muted">পাকিস্তান: <a href="https://www.tapmad.com/" target="_blank" rel="noopener">Tapmad</a><br>ভারত: ঘোষিত কোনো সম্প্রচারক নেই<br>বাংলাদেশ: মৌসুমের আগে জেনে নিন</span></div>
+<div class="card"><b>বিপিএল (BPL)</b><br><span class="muted">২০২৬-২৭ এর সম্প্রচারক এখনো নিশ্চিত নয়<br>আগে দেখিয়েছে: <a href="https://www.tsports.com/" target="_blank" rel="noopener">T Sports</a>; ভারতে <a href="https://www.fancode.com/" target="_blank" rel="noopener">FanCode</a></span></div>
+<div class="card"><b>বিগ ব্যাশ (BBL)</b><br><span class="muted">অস্ট্রেলিয়া: <a href="https://7plus.com.au/" target="_blank" rel="noopener">7plus</a> (কিছু ম্যাচ ফ্রি)<br>ভারত, বাংলাদেশ, পাকিস্তান: <a href="https://www.fancode.com/" target="_blank" rel="noopener">FanCode</a><br>পাকিস্তান: <a href="https://www.tapmad.com/" target="_blank" rel="noopener">Tapmad</a></span></div>
+</div>
+<h2>অফিসিয়াল জায়গায় খেলা দেখুন</h2>
+<div class="links">
+<a class="card" href="https://www.btvlive.gov.bd" target="_blank" rel="noopener"><b>BTV লাইভ</b><br><span class="muted">বাংলাদেশ টেলিভিশনের অফিসিয়াল স্ট্রিম</span></a>
+<a class="card" href="https://prasarbharati.gov.in/waves/" target="_blank" rel="noopener"><b>WAVES (DD Sports)</b><br><span class="muted">প্রসার ভারতীর অ্যাপ, প্রাপ্যতা দেশভেদে আলাদা হতে পারে</span></a>
+<a class="card" href="https://www.icc-cricket.com/" target="_blank" rel="noopener"><b>ICC ক্রিকেট</b><br><span class="muted">ম্যাচের সূচি, স্কোর ও হাইলাইট</span></a>
+<a class="card" href="https://www.fifa.com/" target="_blank" rel="noopener"><b>FIFA ফুটবল</b><br><span class="muted">ম্যাচের সূচি ও খবর</span></a>
+<a class="card" href="https://toffeelive.com/" target="_blank" rel="noopener"><b>Toffee</b><br><span class="muted">বাংলাদেশ; কিছু খেলায় পাস লাগে</span></a>
+<a class="card" href="https://www.tapmad.com/" target="_blank" rel="noopener"><b>Tapmad</b><br><span class="muted">খেলার স্ট্রিমিং; ফ্রি ও পেইড</span></a>
+<a class="card" href="https://www.tsports.com/" target="_blank" rel="noopener"><b>T Sports</b><br><span class="muted">বাংলাদেশের স্পোর্টস চ্যানেল</span></a>
+<a class="card" href="https://www.fancode.com/" target="_blank" rel="noopener"><b>FanCode</b><br><span class="muted">ভারত থেকে; অনেক খেলা পেইড</span></a>
+<a class="card" href="https://www.redbull.com/" target="_blank" rel="noopener"><b>Red Bull TV</b><br><span class="muted">অ্যাডভেঞ্চার ও মোটর স্পোর্টস, ফ্রি</span></a>
+<a class="card" href="https://www.olympics.com/" target="_blank" rel="noopener"><b>Olympics</b><br><span class="muted">অলিম্পিক খেলার ভিডিও</span></a>
+<a class="card" href="https://7plus.com.au/" target="_blank" rel="noopener"><b>7plus</b><br><span class="muted">অস্ট্রেলিয়া; ক্রিকেট</span></a>
+<a class="card" href="https://sports.ptv.com.pk/" target="_blank" rel="noopener"><b>PTV Sports</b><br><span class="muted">পাকিস্তান; ক্রিকেট</span></a>
+<a class="card" href="https://www.youtube.com/@CazeTV" target="_blank" rel="noopener"><b>CazéTV</b><br><span class="muted">ব্রাজিল; ফুটবল</span></a>
+<a class="card" href="https://www.rtve.es/play/" target="_blank" rel="noopener"><b>RTVE Play</b><br><span class="muted">স্পেন; ফুটবল</span></a>
+<a class="card" href="https://www.raiplay.it/" target="_blank" rel="noopener"><b>RaiPlay</b><br><span class="muted">ইতালি; ফুটবল</span></a>
+<a class="card" href="https://www.sportschau.de/" target="_blank" rel="noopener"><b>Sportschau</b><br><span class="muted">জার্মানি; ফুটবল</span></a>
+<a class="card" href="https://www.trtspor.com.tr/" target="_blank" rel="noopener"><b>TRT Spor</b><br><span class="muted">তুরস্ক; ফুটবল</span></a>
+<a class="card" href="https://awaan.ae/" target="_blank" rel="noopener"><b>Dubai Sports</b><br><span class="muted">আমিরাত; ফুটবল</span></a>
+<a class="card" href="https://adsports.ae/" target="_blank" rel="noopener"><b>AD Sports</b><br><span class="muted">আমিরাত; ফুটবল</span></a>
+<a class="card" href="https://www.alkass.net/" target="_blank" rel="noopener"><b>Alkass</b><br><span class="muted">কাতার; ফুটবল</span></a>
+</div>
+<details><summary>বিশ্বের আরও ৫০টি সম্প্রচারক</summary>
+<div class="links">
+<a class="card" href="https://www.bbc.co.uk/sport" target="_blank" rel="noopener"><b>BBC-Sport</b><br><span class="muted">যুক্তরাজ্য</span></a>
+<a class="card" href="https://www.itv.com" target="_blank" rel="noopener"><b>ITVX</b><br><span class="muted">যুক্তরাজ্য</span></a>
+<a class="card" href="https://www.channel4.com" target="_blank" rel="noopener"><b>Channel4</b><br><span class="muted">যুক্তরাজ্য</span></a>
+<a class="card" href="https://www.stv.tv" target="_blank" rel="noopener"><b>STV</b><br><span class="muted">যুক্তরাজ্য</span></a>
+<a class="card" href="https://www.s4c.cymru" target="_blank" rel="noopener"><b>S4C</b><br><span class="muted">যুক্তরাজ্য</span></a>
+<a class="card" href="https://www.rte.ie/player" target="_blank" rel="noopener"><b>RTÉ</b><br><span class="muted">আয়ারল্যান্ড</span></a>
+<a class="card" href="https://www.virginmediatelevision.ie" target="_blank" rel="noopener"><b>VirginMedia</b><br><span class="muted">আয়ারল্যান্ড</span></a>
+<a class="card" href="https://www.france.tv" target="_blank" rel="noopener"><b>France.tv</b><br><span class="muted">ফ্রান্স</span></a>
+<a class="card" href="https://www.tf1.fr" target="_blank" rel="noopener"><b>TF1</b><br><span class="muted">ফ্রান্স</span></a>
+<a class="card" href="https://www.ardmediathek.de" target="_blank" rel="noopener"><b>ARD</b><br><span class="muted">জার্মানি</span></a>
+<a class="card" href="https://www.zdf.de" target="_blank" rel="noopener"><b>ZDF</b><br><span class="muted">জার্মানি</span></a>
+<a class="card" href="https://on.orf.at" target="_blank" rel="noopener"><b>ORF</b><br><span class="muted">অস্ট্রিয়া</span></a>
+<a class="card" href="https://www.srf.ch/play" target="_blank" rel="noopener"><b>SRF</b><br><span class="muted">সুইজারল্যান্ড</span></a>
+<a class="card" href="https://www.rts.ch/play" target="_blank" rel="noopener"><b>RTS</b><br><span class="muted">সুইজারল্যান্ড</span></a>
+<a class="card" href="https://www.rsi.ch/play" target="_blank" rel="noopener"><b>RSI</b><br><span class="muted">সুইজারল্যান্ড</span></a>
+<a class="card" href="https://npo.nl" target="_blank" rel="noopener"><b>NPO</b><br><span class="muted">নেদারল্যান্ডস</span></a>
+<a class="card" href="https://auvio.rtbf.be" target="_blank" rel="noopener"><b>RTBF</b><br><span class="muted">বেলজিয়াম</span></a>
+<a class="card" href="https://www.vrt.be/vrtmax" target="_blank" rel="noopener"><b>VRT</b><br><span class="muted">বেলজিয়াম</span></a>
+<a class="card" href="https://www.dr.dk/drtv" target="_blank" rel="noopener"><b>DR</b><br><span class="muted">ডেনমার্ক</span></a>
+<a class="card" href="https://tv.nrk.no" target="_blank" rel="noopener"><b>NRK</b><br><span class="muted">নরওয়ে</span></a>
+<a class="card" href="https://www.svtplay.se" target="_blank" rel="noopener"><b>SVT</b><br><span class="muted">সুইডেন</span></a>
+<a class="card" href="https://areena.yle.fi" target="_blank" rel="noopener"><b>Yle</b><br><span class="muted">ফিনল্যান্ড</span></a>
+<a class="card" href="https://www.ruv.is" target="_blank" rel="noopener"><b>RÚV</b><br><span class="muted">আইসল্যান্ড</span></a>
+<a class="card" href="https://sport.tvp.pl" target="_blank" rel="noopener"><b>TVP-Sport</b><br><span class="muted">পোল্যান্ড</span></a>
+<a class="card" href="https://sport.ceskatelevize.cz" target="_blank" rel="noopener"><b>ČT-Sport</b><br><span class="muted">চেকিয়া</span></a>
+<a class="card" href="https://www.stvr.sk" target="_blank" rel="noopener"><b>STVR</b><br><span class="muted">স্লোভাকিয়া</span></a>
+<a class="card" href="https://www.rtvslo.si" target="_blank" rel="noopener"><b>RTV-SLO</b><br><span class="muted">স্লোভেনিয়া</span></a>
+<a class="card" href="https://www.hrt.hr" target="_blank" rel="noopener"><b>HRT</b><br><span class="muted">ক্রোয়েশিয়া</span></a>
+<a class="card" href="https://www.rts.rs" target="_blank" rel="noopener"><b>RTS-Serbia</b><br><span class="muted">সার্বিয়া</span></a>
+<a class="card" href="https://m4sport.hu" target="_blank" rel="noopener"><b>M4-Sport</b><br><span class="muted">হাঙ্গেরি</span></a>
+<a class="card" href="https://www.tvrplus.ro" target="_blank" rel="noopener"><b>TVR</b><br><span class="muted">রোমানিয়া</span></a>
+<a class="card" href="https://bnt.bg" target="_blank" rel="noopener"><b>BNT</b><br><span class="muted">বুলগেরিয়া</span></a>
+<a class="card" href="https://www.ertflix.gr" target="_blank" rel="noopener"><b>ERTFLIX</b><br><span class="muted">গ্রিস</span></a>
+<a class="card" href="https://www.rtp.pt/play" target="_blank" rel="noopener"><b>RTP</b><br><span class="muted">পর্তুগাল</span></a>
+<a class="card" href="https://www.err.ee" target="_blank" rel="noopener"><b>ERR</b><br><span class="muted">এস্তোনিয়া</span></a>
+<a class="card" href="https://www.lsm.lv" target="_blank" rel="noopener"><b>LSM</b><br><span class="muted">লাটভিয়া</span></a>
+<a class="card" href="https://www.lrt.lt" target="_blank" rel="noopener"><b>LRT</b><br><span class="muted">লিথুয়ানিয়া</span></a>
+<a class="card" href="https://suspilne.media" target="_blank" rel="noopener"><b>Suspilne</b><br><span class="muted">ইউক্রেন</span></a>
+<a class="card" href="https://iview.abc.net.au" target="_blank" rel="noopener"><b>ABC-iview</b><br><span class="muted">অস্ট্রেলিয়া</span></a>
+<a class="card" href="https://www.sbs.com.au/ondemand" target="_blank" rel="noopener"><b>SBS</b><br><span class="muted">অস্ট্রেলিয়া</span></a>
+<a class="card" href="https://www.9now.com.au" target="_blank" rel="noopener"><b>9Now</b><br><span class="muted">অস্ট্রেলিয়া</span></a>
+<a class="card" href="https://10.com.au" target="_blank" rel="noopener"><b>Network10</b><br><span class="muted">অস্ট্রেলিয়া</span></a>
+<a class="card" href="https://www.tvnz.co.nz" target="_blank" rel="noopener"><b>TVNZ</b><br><span class="muted">নিউজিল্যান্ড</span></a>
+<a class="card" href="https://gem.cbc.ca" target="_blank" rel="noopener"><b>CBC-Gem</b><br><span class="muted">কানাডা</span></a>
+<a class="card" href="https://www.tvri.go.id" target="_blank" rel="noopener"><b>TVRI</b><br><span class="muted">ইন্দোনেশিয়া</span></a>
+<a class="card" href="https://rtmklik.rtm.gov.my" target="_blank" rel="noopener"><b>RTM</b><br><span class="muted">মালয়েশিয়া</span></a>
+<a class="card" href="https://www.sabcplus.com" target="_blank" rel="noopener"><b>SABC+</b><br><span class="muted">দক্ষিণ আফ্রিকা</span></a>
+<a class="card" href="https://www.tvpublica.com.ar" target="_blank" rel="noopener"><b>TV-Pública</b><br><span class="muted">আর্জেন্টিনা</span></a>
+<a class="card" href="https://www.senalcolombia.tv" target="_blank" rel="noopener"><b>Señal-Colombia</b><br><span class="muted">কলম্বিয়া</span></a>
+<a class="card" href="https://www.tvperu.gob.pe" target="_blank" rel="noopener"><b>TVPerú</b><br><span class="muted">পেরু</span></a>
+</div></details>
+<p class="muted">সব ম্যাচ ফ্রিতে দেখায় না। খেলার আগে কোথায় দেখাবে দেখে নিন।</p>
+<p class="muted">পাবলিক লিংক বন্ধ বা জিও-ব্লকড হতে পারে। কেবল আপনার দেখার ও দেখানোর অধিকার আছে এমন সম্প্রচার ব্যবহার করুন।</p>
+</div>
+</main><script>
+// আপনার অনুমোদিত চ্যানেল এখানে যোগ করুন: {name:'নাম', url:'https://.../index.m3u8'},
+const MY_CHANNELS=[];
+const IPTV='https://iptv-org.github.io/iptv/categories/sports.m3u';
+const $=s=>document.querySelector(s),video=$('#video');
+let items=[],shown=[],current=null,hls=null,timer=null,filter='all',limit=100,job=0,blocked=0,favs=[];
+try{favs=JSON.parse(localStorage.getItem('jl-favs'))||[]}catch(e){}
+const say=s=>$('#status').textContent=s;
+function category(n){n=n.toLowerCase();if(/cricket|willow|t ?sports|gazi|g-?tv|ptv sports|star sports/.test(n))return'cricket';if(/football|soccer|futbol|premier league|la ?liga|uefa|fifa|mutv|real ?madrid|bar[cç]a/.test(n))return'football';return'other'}
+function parseM3U(text){let name='',cc='',out=[];for(let line of text.split(/\r?\n/)){line=line.trim();if(line.startsWith('#EXTINF')){const t=line.replace(/"[^"]*"/g,'""'),i=t.indexOf(',');name=i<0?'':t.slice(i+1).trim();cc=(line.match(/tvg-id="[^"@]*\.([a-z]{2})(?:@[^"]*)?"/i)||[])[1]?.toLowerCase()||''}else if(line&&!line.startsWith('#')){if(/^https?:\/\//i.test(line))out.push({name:name||'নামহীন চ্যানেল',url:line,cc});name='';cc=''}}return out}
+function usable(list){const ok=location.protocol==='https:'?list.filter(x=>/^https:/i.test(x.url)):list;blocked=list.length-ok.length;return ok}
+function stop(){clearTimeout(timer);if(hls){hls.destroy();hls=null}video.onerror=null;video.pause();video.removeAttribute('src');video.load()}
+function fail(){stop();say('চালু হয়নি: '+current.name+'। “পরের চ্যানেল” বা “আবার চেষ্টা” চাপুন।');if($('#auto').checked&&shown.length>1&&skips++<5)timer=setTimeout(()=>step(1),1500)}
+function play(ch){stop();current=ch;mark();say('চালু হচ্ছে: '+ch.name);timer=setTimeout(fail,20000);
+ video.onplaying=()=>{clearTimeout(timer);skips=0;say('চলছে: '+ch.name)};
+ const start=()=>video.play().catch(()=>{clearTimeout(timer);say('▶ বাটনে চাপুন: '+ch.name)});
+ if(window.Hls&&Hls.isSupported()){let net=0,media=0;hls=new Hls();hls.on(Hls.Events.MANIFEST_PARSED,start);
+  hls.on(Hls.Events.ERROR,(_,d)=>{if(!d.fatal)return;if(d.type===Hls.ErrorTypes.MEDIA_ERROR&&media++<2)hls.recoverMediaError();else if(d.type===Hls.ErrorTypes.NETWORK_ERROR&&!d.details.startsWith('manifest')&&net++<2)hls.startLoad();else fail()});
+  hls.loadSource(ch.url);hls.attachMedia(video)}
+ else if(video.canPlayType('application/vnd.apple.mpegurl')){video.onerror=fail;video.src=ch.url;start()}
+ else fail()}
+function mark(){$('#star').textContent=current&&favs.includes(current.url)?'★ পছন্দ থেকে সরান':'★ পছন্দে রাখুন'}
+function render(){const q=$('#search').value.trim().toLowerCase();
+ shown=items.filter(x=>(filter==='all'||(filter==='fav'?favs.includes(x.url):category(x.name)===filter))&&x.name.toLowerCase().includes(q)&&(!$('#country').value||x.cc===$('#country').value));
+ $('#channels').replaceChildren(...shown.slice(0,limit).map(x=>{const b=document.createElement('button');b.className='channel';b.textContent=x.name;b.onclick=()=>{skips=0;play(x)};return b}));
+ $('#more').hidden=shown.length<=limit;
+ $('#count').textContent=shown.length?`${shown.length}টি চ্যানেল`+(blocked?` • ${blocked}টি http লিংক বাদ`:''):'এখানে কোনো চ্যানেল নেই।'}
+async function load(url){const id=++job;items=[];limit=100;countries();render();say('তালিকা লোড হচ্ছে…');
+ try{let list=MY_CHANNELS;if(url){const r=await fetch(url,{signal:AbortSignal.timeout(20000)});if(!r.ok)throw Error('HTTP '+r.status);const t=await r.text();if(id!==job)return;
+   if(t.includes('#EXT-X-')){play({name:'আপনার লিংক',url});list=[{name:'আপনার লিংক',url}]}else list=parseM3U(t)}
+  items=usable(list);countries();render();if(!current)say(items.length?'একটি চ্যানেল বেছে নিন।':'কোনো চ্যানেল পাওয়া যায়নি।')}
+ catch(e){if(id===job){render();say('তালিকা লোড হয়নি। ইন্টারনেট ও লিংক দেখে আবার চেষ্টা করুন।')}}}
+let skips=0;
+const names=window.Intl&&Intl.DisplayNames?new Intl.DisplayNames(['bn'],{type:'region'}):null;
+function countryName(c){try{return names.of(c==='uk'?'GB':c.toUpperCase())}catch(e){return c.toUpperCase()}}
+function countries(){const n={};items.forEach(x=>{if(x.cc)n[x.cc]=(n[x.cc]||0)+1});const first=['bd','in','pk','uk'];
+ const keys=Object.keys(n).sort((a,b)=>((first.indexOf(a)+1)||9)-((first.indexOf(b)+1)||9)||countryName(a).localeCompare(countryName(b),'bn'));
+ $('#country').replaceChildren(new Option('সব দেশ',''),...keys.map(c=>new Option(`${countryName(c)} (${n[c]})`,c)))}
+function step(d){if(!shown.length)return;let i=shown.findIndex(x=>current&&x.url===current.url);i=i<0?0:(i+d+shown.length)%shown.length;play(shown[i])}
+$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);$('#retry').onclick=()=>current&&play(current);
+$('#star').onclick=()=>{if(!current)return;favs=favs.includes(current.url)?favs.filter(u=>u!==current.url):[...favs,current.url];try{localStorage.setItem('jl-favs',JSON.stringify(favs))}catch(e){}mark();render()};
+$('#source').onchange=e=>load(e.target.value==='iptv'?IPTV:null);
+$('#open').onclick=()=>{const u=$('#custom').value.trim();if(u.startsWith('https://'))load(u);else say('https:// দিয়ে শুরু হওয়া লিংক দিন।')};
+$('#country').onchange=()=>{limit=100;skips=0;render()};
+$('#search').oninput=()=>{limit=100;render()};$('#more').onclick=()=>{limit+=100;render()};
+document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;limit=100;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));render()});
+function showTab(t){document.querySelectorAll('[data-tab]').forEach(b=>{const on=b.dataset.tab===t;b.classList.toggle('active',on);$('#tab-'+b.dataset.tab).hidden=!on})}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+load(IPTV);
+// আপনার index.html-এ যে Supabase URL ও anon (publishable) key আছে, তা এখানে বসান। service_role key কখনো দেবেন না।
+const SB_URL=window.JHOTPOT_CONFIG?.SUPABASE_URL||'',SB_KEY=window.JHOTPOT_CONFIG?.SUPABASE_ANON_KEY||'';
+async function liveMatches(){
+ if(!SB_URL||!SB_KEY){$('#livenote').textContent='লাইভ তালিকা এখনো সংযুক্ত হয়নি।';return}
+ try{const r=await fetch(SB_URL+'/rest/v1/matches?select=*&status=eq.Live&order=updated_at.desc',{headers:{apikey:SB_KEY},cache:'no-store'});
+  if(!r.ok)throw Error(r.status);const list=await r.json();
+  $('#live').replaceChildren(...list.map(m=>{const d=document.createElement('div');d.className='card';
+   const add=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;d.append(e);return e};
+   const name=m.home_team+' বনাম '+m.away_team,url=m.stream_url||'';
+   add('b',name);add('div',[m.sport,m.tournament,m.score].filter(Boolean).join(' • '));
+   if(/^https:\/\/[^?#]+\.m3u8([?#]|$)/i.test(url))add('button','▶ দেখুন').onclick=()=>{skips=0;showTab('tv');play({name,url});video.scrollIntoView({block:'center'})};
+   else if(/^https:\/\//i.test(url)){const a=add('a','অফিসিয়াল পেজে দেখুন');a.href=url;a.target='_blank';a.rel='noopener'}
+   else add('div','স্ট্রিম লিংক নেই');
+   return d}));
+  $('#livenote').textContent=list.length?`${list.length}টি খেলা চলছে`:'এখন কোনো লাইভ খেলা নেই।'}
+ catch(e){$('#live').replaceChildren();$('#livenote').textContent='লাইভ তালিকা আনা যায়নি।'}}
+liveMatches();setInterval(liveMatches,60000);
+// BBL 2026-27 সূচি: মাস-দিন ঘণ্টা (অস্ট্রেলিয়া AEDT, UTC+11), দল
+const T={ST:'Adelaide Strikers',HE:'Brisbane Heat',HU:'Hobart Hurricanes',RE:'Melbourne Renegades',MS:'Melbourne Stars',SC:'Perth Scorchers',SX:'Sydney Sixers',TH:'Sydney Thunder'};
+const BBL=`12-26 18:05 SX HE|12-26 21:15 SC MS|12-27 19:15 TH RE|12-28 19:15 HE ST|12-29 19:15 HU MS|12-30 19:15 SC TH|12-31 19:15 ST MS|01-01 16:00 RE SX|01-01 19:15 HE HU|01-02 19:15 TH SC|01-03 19:15 SX ST|01-04 18:05 MS RE|01-04 21:15 SC HE|01-05 19:15 HU TH|01-06 19:15 ST RE|01-07 19:15 MS SX|01-08 19:15 HE SC|01-09 19:15 HU ST|01-10 14:10 SX SC|01-10 19:15 RE HE|01-11 19:15 TH MS|01-12 19:15 ST HU|01-13 19:15 SC RE|01-14 19:15 MS HU|01-15 19:15 SX TH|01-16 16:00 ST SC|01-16 19:15 RE MS|01-17 13:40 HU SX|01-17 20:15 HE TH`.split('|').map(r=>{const[d,t,a,b]=r.split(' ');return{name:T[a]+' বনাম '+T[b],start:Date.parse(`${d[0]==='1'?2026:2027}-${d}T${t}:00+11:00`)}});
+function bblNow(){const now=Date.now(),on=BBL.filter(m=>now>=m.start&&now<m.start+4*36e5),next=BBL.filter(m=>m.start>now).slice(0,on.length?1:3);
+ $('#bblnote').textContent=on.length?'সূচি অনুযায়ী এখন খেলা চলছে':next.length?'এই মুহূর্তে কোনো ম্যাচ নেই। সামনের খেলা:':'লিগ পর্বের সূচি শেষ। ফাইনাল পর্বের জন্য অফিসিয়াল সূচি দেখুন।';
+ $('#bbl').replaceChildren(...[...on,...next].map(m=>{const d=document.createElement('div');d.className='card';
+  const add=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;d.append(e);return e};
+  add('b',(on.includes(m)?'🔴 চলছে: ':'')+m.name);
+  add('div',new Date(m.start).toLocaleString('bn-BD',{dateStyle:'medium',timeStyle:'short'})+' (আপনার সময়)');
+  const a=add('a','7plus-এ দেখুন (অস্ট্রেলিয়া)');a.href='https://7plus.com.au/';a.target='_blank';a.rel='noopener';
+  add('br','');const f=add('a','FanCode (ভারত ও দক্ষিণ এশিয়া, পেইড হতে পারে)');f.href='https://www.fancode.com/';f.target='_blank';f.rel='noopener';
+  return d}))}
+bblNow();setInterval(bblNow,60000);
+async function fixtures(){
+ const day=n=>new Date(Date.now()+n*864e5).toISOString().slice(0,10),jobs=[];
+ for(const n of[-1,0,1])for(const sp of['Soccer','Cricket'])jobs.push(fetch(`https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=${day(n)}&s=${sp}`).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(j=>j.events||[]));
+ const res=await Promise.allSettled(jobs);
+ if(res.every(r=>r.status==='rejected')){$('#apinote').textContent='সূচি আনা যায়নি। কিছুক্ষণ পর আবার দেখুন।';return}
+ const now=Date.now(),all=res.flatMap(r=>r.value||[]).map(e=>{const t=e.strTimestamp||'';return{e,start:Date.parse(/(Z|[+-]\d\d:?\d\d)$/.test(t)?t:t+'Z'),len:(e.strSport==='Cricket'?4:2)*36e5}})
+  .filter(m=>m.start&&m.e.strPostponed!=='yes'&&!/^(FT|AET|PEN|Match Finished|Cancelled|Postponed)/i.test(m.e.strStatus||'')).sort((a,b)=>a.start-b.start);
+ const on=all.filter(m=>now>=m.start&&now<m.start+m.len),next=all.filter(m=>m.start>now).slice(0,8);
+ $('#apinote').textContent=on.length?`সূচি অনুযায়ী ${on.length}টি খেলা চলছে`:next.length?'এখন চলমান কোনো ম্যাচ তালিকায় নেই। সামনের খেলা:':'তালিকায় কোনো ম্যাচ পাওয়া যায়নি।';
+ $('#apilist').replaceChildren(...[...on,...next].map(m=>{const d=document.createElement('div');d.className='card';
+  const add=(tag,text)=>{const x=document.createElement(tag);x.textContent=text;d.append(x)};
+  add('b',(on.includes(m)?'🔴 চলছে: ':'')+m.e.strEvent);
+  add('div',[m.e.strSport==='Cricket'?'ক্রিকেট':'ফুটবল',m.e.strLeague].filter(Boolean).join(' • '));
+  add('div',new Date(m.start).toLocaleString('bn-BD',{dateStyle:'medium',timeStyle:'short'}));
+  return d}))}
+fixtures();setInterval(fixtures,300000);
+</script></body></html>

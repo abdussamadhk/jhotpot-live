@@ -1,0 +1,41 @@
+JHOTPOT LIVE — একবারে আপলোড গাইড
+=================================
+
+১) ZIP ডাউনলোড
+এই ChatGPT উত্তরের ZIP লিংক থেকে jhotpot-live-merged-ready.zip ডাউনলোড করুন।
+Android-এ Files > Downloads > ZIP ফাইল > Extract চাপুন।
+
+২) GitHub-এ ফাইল আপলোড
+Repository: https://github.com/abdussamadhk/jhotpot-live
+সরাসরি Upload page: https://github.com/abdussamadhk/jhotpot-live/upload/main
+
+- GitHub-এ নিজের account-এ sign in করুন।
+- Upload page খুলুন।
+- Extract করা jhotpot-live ফোল্ডারের ভেতরের সব ফাইল/ফোল্ডার বাছুন; শুধু বাইরের jhotpot-live ফোল্ডারটি নয়।
+- index.html, admin.html, live.html, config.js, style.css এবং supabase ফোল্ডারসহ সব ফাইল একসঙ্গে upload করুন।
+- Commit changes চাপুন।
+- কোনো পুরোনো ফাইলের নামের সঙ্গে conflict দেখালে নিশ্চিত করুন নতুন সংস্করণটি replace হচ্ছে। অচেনা secret/config ফাইল মুছবেন না।
+
+৩) Supabase database upgrade
+SQL Editor: https://supabase.com/dashboard/project/kukpyzejrnpgjpzmgagf/sql/new
+- ZIP-এর jhotpot-live/upgrade-live-data.sql ফাইল খুলুন।
+- সম্পূর্ণ SQL কপি করে SQL Editor-এ paste করুন।
+- Run চাপুন।
+- Error দেখালে থামুন; error message দেখে সমাধান করতে হবে।
+
+৪) সাইট পরীক্ষা
+মূল সাইট: https://abdussamadhk.github.io/jhotpot-live/
+Live TV: https://abdussamadhk.github.io/jhotpot-live/live.html
+Admin: https://abdussamadhk.github.io/jhotpot-live/admin.html
+
+৫) GitHub Pages চালু না থাকলে
+https://github.com/abdussamadhk/jhotpot-live/settings/pages
+- Build and deployment > Deploy from a branch
+- Branch: main, Folder: / (root), Save
+
+গুরুত্বপূর্ণ
+- Supabase service_role/secret key বা Sportmonks token GitHub-এ বা config.js-এ দেবেন না।
+- config.js-এ থাকা Supabase publishable/anon key frontend-এর জন্য।
+- স্বয়ংক্রিয় ফুটবল স্কোর চালাতে Sportmonks account/token এবং Supabase Edge Function deploy লাগবে; শুধু ZIP আপলোডে এটি নিজে থেকে চালু হবে না।
+- ক্রিকেটের স্বয়ংক্রিয় স্কোর এই প্যাকেজে সংযুক্ত নয়।
+- অনুমোদিত stream URL ছাড়া অন্য stream ব্যবহার করবেন না। সব চ্যানেল/ম্যাচ চলবে এমন নিশ্চয়তা নেই।
